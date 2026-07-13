@@ -1,0 +1,113 @@
+services:
+
+  postgres:
+    image: postgres:16-alpine
+    container_name: gatekeeper-postgres
+
+    restart: unless-stopped
+
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+
+    ports:
+      - "${POSTGRES_PORT}:5432"
+
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+    networks:
+      - gatekeeper-network
+
+
+  redis:
+    image: redis:7-alpine
+
+    container_name: gatekeeper-redis
+
+    restart: unless-stopped
+
+    ports:
+      - "${REDIS_PORT}:6379"
+
+    volumes:
+      - redis_data:/data
+
+    networks:
+      - gatekeeper-network
+
+
+  rabbitmq:
+
+    image: rabbitmq:4-management-alpine
+
+    container_name: gatekeeper-rabbitmq
+
+    restart: unless-stopped
+
+    environment:
+
+      RABBITMQ_DEFAULT_USER: ${RABBITMQ_USER}
+
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASSWORD}
+
+
+    ports:
+
+      - "${RABBITMQ_PORT}:5672"
+
+      - "15672:15672"
+
+
+    volumes:
+
+      - rabbitmq_data:/var/lib/rabbitmq
+
+
+    networks:
+
+      - gatekeeper-network
+
+
+  pgadmin:
+
+    image: dpage/pgadmin4
+
+    container_name: gatekeeper-pgadmin
+
+    restart: unless-stopped
+
+    environment:
+
+      PGADMIN_DEFAULT_EMAIL: admin@gatekeeper.com
+
+      PGADMIN_DEFAULT_PASSWORD: admin
+
+
+    ports:
+
+      - "5050:80"
+
+
+    networks:
+
+      - gatekeeper-network
+
+
+
+volumes:
+
+  postgres_data:
+
+  redis_data:
+
+  rabbitmq_data:
+
+
+
+networks:
+
+  gatekeeper-network:
+
+    driver: bridge
