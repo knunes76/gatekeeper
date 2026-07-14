@@ -1,5 +1,6 @@
 # Dependencies
 node_modules/
+.pnpm-store/
 
 # Environment
 .env
@@ -22,6 +23,7 @@ coverage/
 
 # Prisma
 prisma/*.db
+src/generated/prisma/
 
 # Docker
 docker-volumes/
