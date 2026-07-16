@@ -23,7 +23,7 @@ coverage/
 
 # Prisma
 prisma/*.db
-src/generated/prisma/
+generated/
 
 # Docker
 docker-volumes/

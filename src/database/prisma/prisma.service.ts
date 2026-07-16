@@ -1,7 +1,8 @@
 import { Injectable, OnModuleDestroy, OnModuleInit } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { PrismaPg } from '@prisma/adapter-pg';
-import { PrismaClient } from '../generated/prisma/client';
+import { PrismaClient } from './../../../generated/client/client';
+import { buildDatabaseUrl } from 'src/config/database';
 
 @Injectable()
 export class PrismaService
@@ -9,13 +10,7 @@ export class PrismaService
   implements OnModuleInit, OnModuleDestroy
 {
   constructor(configService: ConfigService) {
-    const databaseUrl = new URL('postgresql://');
-    databaseUrl.hostname = configService.getOrThrow<string>('POSTGRES_HOST');
-    databaseUrl.port = configService.getOrThrow<string>('POSTGRES_PORT');
-    databaseUrl.pathname = configService.getOrThrow<string>('POSTGRES_DB');
-    databaseUrl.username = configService.getOrThrow<string>('POSTGRES_USER');
-    databaseUrl.password =
-      configService.getOrThrow<string>('POSTGRES_PASSWORD');
+    const databaseUrl = buildDatabaseUrl(configService);
 
     super({
       adapter: new PrismaPg({ connectionString: databaseUrl.toString() }),

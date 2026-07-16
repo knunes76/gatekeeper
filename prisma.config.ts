@@ -2,6 +2,7 @@ import 'dotenv/config';
 import { defineConfig, env } from 'prisma/config';
 
 const databaseUrl = new URL('postgresql://');
+
 databaseUrl.hostname = env('POSTGRES_HOST');
 databaseUrl.port = env('POSTGRES_PORT');
 databaseUrl.pathname = env('POSTGRES_DB');
